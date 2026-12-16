@@ -1,0 +1,39 @@
+RecipeID|Quantity|Unit|Ingredient
+R01|1|cup|rice
+R01|2|pcs|tomato
+R01|2|tbsp|oil
+R01|1|pcs|onion
+R02|1|cup|rava
+R02|1|pcs|onion
+R02|1|pcs|carrot
+R02|2|tbsp|oil
+R03|1|cup|rava
+R03|2|pcs|onion
+R03|1|pcs|tomato
+R04|1|cup|rice
+R04|1|pcs|lemon
+R04|1|tbsp|oil
+R05|200|g|paneer
+R05|2|pcs|tomato
+R05|2|tbsp|butter
+R05|1|tsp|garam masala
+R06|2|cup|rice
+R06|1|pcs|carrot
+R06|1|pcs|capsicum
+R06|2|tbsp|soy sauce
+R07|3|pcs|potato
+R07|1|pcs|onion
+R07|2|pcs|tomato
+R07|1|tsp|chilli powder
+R08|1|pcs|mango
+R08|1|cup|milk
+R08|1|tbsp|honey
+R09|1|cup|chickpea
+R09|1|pcs|cucumber
+R09|1|pcs|tomato
+R09|1|tbsp|lemon juice
+R10|2|cup|rice
+R10|1|cup|urad dal
+R10|2|pcs|potato
+R10|1|pcs|onion
+R10|2|tbsp|oil
