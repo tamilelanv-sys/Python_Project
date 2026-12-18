@@ -293,7 +293,7 @@ def main():
     steps = load_data(STEPS_FILE)
 
     # Ignore malformed rows rather than allowing one bad line to crash the menu.
-    recipes = [item for item in recipes if len(item) == 5]
+    recipes = [item for item in recipes if len(item) == 5 and item[3].isdigit()]
     ingredients = [item for item in ingredients if len(item) == 4]
     steps = [item for item in steps if len(item) == 3]
 
