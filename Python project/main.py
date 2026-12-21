@@ -228,6 +228,11 @@ def list_recipes(recipes):
     for recipe in ordered:
         print(recipe[0].ljust(6), recipe[1].ljust(28),
               recipe[2].ljust(16), recipe[3].rjust(7), recipe[4].rjust(8))
+        
+def find_max_min(recipes):
+    order = sorted(recipes, key = lambda item: int(item[3]))
+    print(f"The recipe that takes minimum time to complete is : {order[0]}")
+    print(f"The recipe that takes maximum time to complete is : {order[-1]}")
 
 def edit_recipe(recipes, ingredients, steps):
     recipe_id = clean_text("Recipe ID to edit: ")
@@ -275,6 +280,7 @@ def delete_recipe(recipes, ingredients, steps):
     else:
         print("Deletion cancelled.")
 
+
 def show_menu():
     print("\n========== RECIPE BOOK ==========")
     print("1. Add recipe")
@@ -285,6 +291,7 @@ def show_menu():
     print("6. List recipes by preparation time")
     print("7. Edit a recipe")
     print("8. Delete a recipe")
+    print("9. Find the maximum and minimum Minutes for dish")
     print("0. Exit")
 
 def main():
@@ -316,6 +323,8 @@ def main():
             edit_recipe(recipes, ingredients, steps)
         elif choice == "8":
             delete_recipe(recipes, ingredients, steps)
+        elif choice == "9":
+            find_max_min(recipes)
         elif choice == "0":
             print("Recipe Book closed. Data has been saved.")
             save_all(recipes, ingredients, steps)
