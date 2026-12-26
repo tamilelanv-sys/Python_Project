@@ -1,18 +1,24 @@
+
 import mysql.connector
 from mysql.connector import Error
-from pathlib import Path
+from dotenv import load_dotenv
+import os
 
-# Update these settings to match your MySQL installation.
+# Load environment variables from .env
+load_dotenv()
+
+# Read database credentials
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "Tamil@123@",
-    "database": "recipe_book"
+    "host": os.getenv("DB_HOST"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME")
 }
 
 
 def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
+
 
 
 def print_table(headers, rows):
