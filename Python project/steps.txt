@@ -1,0 +1,33 @@
+RecipeID|StepNo|Instruction
+R01|1|Cook the rice and let it cool.
+R01|2|Heat oil and saute chopped onion and tomato.
+R01|3|Add the rice, salt and spices; mix well.
+R02|1|Roast the rava in a pan and keep it aside.
+R02|2|Saute onion and carrot in oil.
+R02|3|Add water and salt, then stir in rava until cooked.
+R03|1|Mix rava with water to make a thick batter.
+R03|2|Spread batter on a hot pan.
+R03|3|Add chopped onion and tomato; cook both sides.
+R04|1|Cook rice and allow it to cool.
+R04|2|Heat oil and add seasoning.
+R04|3|Mix in lemon juice and rice.
+R05|1|Saute tomato and spices in butter.
+R05|2|Add paneer and a little water.
+R05|3|Simmer until the gravy thickens.
+R06|1|Cook rice and cool it completely.
+R06|2|Stir fry vegetables in a hot pan.
+R06|3|Add rice and soy sauce; toss well.
+R07|1|Boil and chop the potatoes.
+R07|2|Cook onion and tomato with spices.
+R07|3|Add potatoes and simmer until coated.
+R08|1|Peel and chop the mango.
+R08|2|Add mango, milk and honey to a blender.
+R08|3|Blend until smooth and serve chilled.
+R09|1|Rinse and drain the cooked chickpeas.
+R09|2|Chop cucumber and tomato.
+R09|3|Mix all ingredients with lemon juice.
+R10|1|Soak rice and urad dal, then grind into batter.
+R10|2|Ferment the batter.
+R10|3|Prepare potato masala with onion.
+R10|4|Spread batter on a hot pan and cook until crisp.
+R10|5|Place potato masala inside and fold the dosa.
