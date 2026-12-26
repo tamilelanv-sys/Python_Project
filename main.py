@@ -396,81 +396,6 @@ def delete_recipe(connection, cursor):
     else:
         print("Deletion cancelled.")
 
-
-def import_text_files_if_database_empty(connection, cursor):
-    """One-time import of the old pipe-separated files, if recipes table is empty."""
-    cursor.execute("SELECT COUNT(*) FROM recipes")
-    if cursor.fetchone()[0] > 0:
-        return
-
-    recipes_path = Path("recipes.txt")
-    ingredients_path = Path("ingredients.txt")
-    steps_path = Path("steps.txt")
-
-    if not recipes_path.exists():
-        return
-
-    try:
-        recipe_rows = []
-        with recipes_path.open("r", encoding="utf-8") as file:
-            for line in file:
-                fields = line.strip().split("|")
-                if len(fields) == 5:
-                    recipe_rows.append((
-                        fields[0], fields[1], fields[2],
-                        int(float(fields[3])), int(float(fields[4]))
-                    ))
-
-        cursor.executemany(
-            """INSERT INTO recipes
-               (recipe_id, name, cuisine, prep_time, servings)
-               VALUES (%s, %s, %s, %s, %s)""",
-            recipe_rows
-        )
-
-        if ingredients_path.exists():
-            ingredient_rows = []
-            with ingredients_path.open("r", encoding="utf-8") as file:
-                for line in file:
-                    fields = line.strip().split("|")
-                    if len(fields) == 4:
-                        ingredient_rows.append((
-                            fields[0], float(fields[1]), fields[2], fields[3]
-                        ))
-
-            cursor.executemany(
-                """INSERT INTO ingredients
-                   (recipe_id, quantity, unit, ingredient_name)
-                   VALUES (%s, %s, %s, %s)""",
-                ingredient_rows
-            )
-
-        if steps_path.exists():
-            step_rows = []
-            with steps_path.open("r", encoding="utf-8") as file:
-                for line in file:
-                    fields = line.strip().split("|", 2)
-                    if len(fields) == 3:
-                        step_rows.append((
-                            fields[0], int(fields[1]), fields[2]
-                        ))
-
-            cursor.executemany(
-                """INSERT INTO steps
-                   (recipe_id, step_number, instruction)
-                   VALUES (%s, %s, %s)""",
-                step_rows
-            )
-
-        connection.commit()
-        print("Existing text-file data imported into MySQL.")
-        if not steps_path.exists():
-            print("steps.txt was not found; no preparation steps were imported.")
-    except (Error, ValueError) as error:
-        connection.rollback()
-        print("Text-file import failed:", error)
-
-
 def show_menu():
     print("\n========== RECIPE BOOK ==========")
     print("1. Add recipe")
@@ -493,8 +418,6 @@ def main():
         connection = get_connection()
         cursor = connection.cursor()
         print("Connected to MySQL successfully.")
-
-        import_text_files_if_database_empty(connection, cursor)
 
         while True:
             show_menu()
