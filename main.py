@@ -20,29 +20,14 @@ def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
 
 
+def print_ingredients(rows):
+    for quantity, unit, name in rows:
+        print("-", format(float(quantity), "g"), unit, name)
 
-def print_table(headers, rows):
-    """Print rows as a bordered table, like the MySQL command line."""
-    text_rows = [["NULL" if v is None else str(v) for v in row] for row in rows]
-    widths = [
-        max(len(str(cell)) for cell in column)
-        for column in zip(headers, *text_rows)
-    ]
-    border = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
 
-    def line(cells):
-        return "|" + "|".join(
-            " " + str(c).ljust(w) + " " for c, w in zip(cells, widths)
-        ) + "|"
-
-    print(border)
-    print(line(headers))
-    print(border)
-    for row in text_rows:
-        print(line(row))
-    if text_rows:
-        print(border)
-    print(len(text_rows), "row(s) returned")
+def print_steps(rows):
+    for number, instruction in rows:
+        print(str(number) + ".", instruction)
 
 
 def clean_text(prompt):
@@ -205,15 +190,17 @@ def show_recipe(cursor):
         return
 
     print("\nRECIPE")
-    print_table(["recipe_id", "name", "cuisine", "prep_time", "servings"], [recipe])
+    print("Recipe ID:", recipe[0])
+    print("Name:", recipe[1])
+    print("Cuisine:", recipe[2])
+    print("Preparation time:", recipe[3], "minutes")
+    print("Servings:", recipe[4])
 
     print("\nINGREDIENTS")
-    print_table(["quantity", "unit", "ingredient_name"],
-                recipe_ingredients(cursor, recipe[0]))
+    print_ingredients(recipe_ingredients(cursor, recipe[0]))
 
     print("\nSTEPS")
-    print_table(["step_number", "instruction"],
-                recipe_steps(cursor, recipe[0]))
+    print_steps(recipe_steps(cursor, recipe[0]))
 
 
 def search_by_ingredient(cursor):
@@ -233,7 +220,8 @@ def search_by_ingredient(cursor):
         print("No recipes use that ingredient.")
     else:
         print("\nRecipes containing", keyword + ":")
-        print_table(["recipe_id", "name", "cuisine"], matches)
+        for recipe_id, name, cuisine in matches:
+            print(recipe_id, "-", name, "(" + str(cuisine) + ")")
 
 
 def scale_recipe(cursor):
@@ -252,10 +240,10 @@ def scale_recipe(cursor):
     print("From", old_servings, "to", new_servings, "servings")
 
     rows = [
-        (round(float(item[0]) * factor, 1), item[1], item[2])
+        (round(float(item[0]) * factor, 2), item[1], item[2])
         for item in recipe_ingredients(cursor, recipe[0])
     ]
-    print_table(["quantity", "unit", "ingredient_name"], rows)
+    print_ingredients(rows)
 
 
 def what_can_i_cook(cursor):
@@ -286,10 +274,16 @@ def what_can_i_cook(cursor):
 
     print("\n--- WHAT CAN I COOK? ---")
     print("Recipes you can make fully:")
-    print_table(["name"], [(name,) for name in fully_available])
+    if not fully_available:
+        print("None")
+    for name in fully_available:
+        print("-", name)
 
     print("\nRecipes missing only one ingredient:")
-    print_table(["name", "missing_ingredient"], one_missing)
+    if not one_missing:
+        print("None")
+    for name, item in one_missing:
+        print("-", name, "(missing:", item + ")")
 
 
 def list_recipes(cursor):
@@ -305,7 +299,9 @@ def list_recipes(cursor):
         return
 
     print("\n--- RECIPES BY PREPARATION TIME ---")
-    print_table(["recipe_id", "name", "cuisine", "prep_time", "servings"], recipes)
+    for recipe_id, name, cuisine, prep, servings in recipes:
+        print(recipe_id, "-", name, "-", cuisine, "-",
+              prep, "minutes -", servings, "servings")
 
 
 def find_max_min(cursor):
@@ -321,10 +317,8 @@ def find_max_min(cursor):
         return
 
     fastest, slowest = recipes[0], recipes[-1]
-    print_table(
-        ["type", "recipe_id", "name", "prep_time"],
-        [("Minimum", *fastest), ("Maximum", *slowest)]
-    )
+    print("Minimum:", fastest[1], "(" + fastest[0] + ") -", fastest[2], "minutes")
+    print("Maximum:", slowest[1], "(" + slowest[0] + ") -", slowest[2], "minutes")
 
 
 def edit_recipe(connection, cursor):
@@ -395,6 +389,7 @@ def delete_recipe(connection, cursor):
             print("Could not delete recipe:", error)
     else:
         print("Deletion cancelled.")
+
 
 def show_menu():
     print("\n========== RECIPE BOOK ==========")
